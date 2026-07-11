@@ -1,0 +1,17 @@
+services:
+    postgres:
+        image: postgres:17
+        ports: 
+            - "5433:5432"
+        environment:
+            POSTGRES_DB: fingoals
+            POSTGRES_USER: user
+            POSTGRES_PASSWORD: secret
+        volumes:
+            - ./postgres_data:/var/lib/postgresql/data
+    php:
+        image: php:8.3-fpm
+        working_dir: /var/www
+        volumes:
+            - ./src:/var/www
+            
